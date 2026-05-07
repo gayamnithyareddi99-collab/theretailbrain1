@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>theretailbrain | AI-Driven Retail Economic Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+:root{
+  /* RetailBrain OS Brand — Black + Orange */
+  --teal:#FF6B00;
+  --teal-light:#FF8C33;
+  --teal-dim:#E05E00;
+  --teal-dark:#CC5500;
+
+  /* Dark Backgrounds */
+  --bg-black:#0A0A0A;
+  --bg-deep:#111111;
+  --bg-dark:#1A1A1A;
+  --bg-card:#222222;
+
+  /* Gray Accents */
+  --navy:#1C1C1C;
+  --navy-mid:#282828;
+  --navy-light:#3A3A3A;
+  --navy-bright:#555555;
+  --blue-accent:#555555;
+  --blue-soft:#AAAAAA;
+  --blue-glow:rgba(85,85,85,0.15);
+
+  /* Light Sections */
+  --light-bg:#F2F2F2;
+  --light-card:#FFFFFF;
+  --light-border:#DDDDDD;
+  --text-dark:#0A0A0A;
+  --text-mid:#333333;
+  --text-muted:#666666;
+
+  /* Text on Dark */
+  --white:#FFFFFF;
+  --txt-secondary:#AAAAAA;
+  --txt-dim:#555555;
+
+  /* UI */
+  --card-bg:rgba(28,28,28,0.95);
+  --card-border:rgba(255,107,0,0.18);
+  --navy-card:rgba(20,20,20,0.85);
+  --navy-border:rgba(85,85,85,0.3);
+
+  --nav-h:72px;
+  --max-w:1200px;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --display:'Sora',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --ease-out:cubic-bezier(0,0,0.2,1);
+}
+
+body{font-family:var(--font);color:var(--white);background:var(--bg-black);overflow-x:hidden;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg-black);}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:2px;}
+
+img{display:block;max-width:100%;}
+
+/* ─── NAVBAR ─────────────────────────────────────────── */
+.navbar{
+  position:fixed;top:0;left:0;width:100%;height:var(--nav-h);
+  background:rgba(10,10,10,0.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,107,0,0.12);
+  z-index:1000;display:flex;align-items:center;
+  padding:0 clamp(16px,5vw,60px);
+  justify-content:space-between;
+  transition:border-color 0.3s;
+}
+.nav-logo{
+  font-family:var(--display);font-size:20px;font-weight:800;
+  color:var(--white);letter-spacing:-0.5px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;text-decoration:none;flex-shrink:0;
+}
+.nav-logo-icon{
+  width:42px;height:42px;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 100%);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 4px 16px rgba(255,107,0,0.35);
+}
+.nav-logo-icon svg{width:24px;height:24px;}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1;}
+.nav-logo-name{font-size:18px;font-weight:800;color:var(--white);}
+.nav-logo-name span{color:var(--teal);}
+.nav-logo-sub{font-size:9px;font-family:var(--mono);font-weight:500;color:var(--txt-secondary);letter-spacing:2.5px;text-transform:uppercase;margin-top:4px;}
+
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+.nav-links li button{
+  background:none;border:none;
+  color:var(--txt-secondary);
+  font-size:11px;font-weight:600;
+  padding:8px 16px;border-radius:7px;
+  transition:all 0.22s var(--ease);
+  cursor:pointer;font-family:var(--mono);
+  letter-spacing:0.8px;text-transform:uppercase;
+  position:relative;white-space:nowrap;
+}
+.nav-links li button:hover{color:var(--teal);background:rgba(255,107,0,0.06);}
+.nav-links li button.active{color:var(--teal);background:rgba(255,107,0,0.08);}
+.nav-links li button.active::after{
+  content:'';position:absolute;bottom:5px;left:50%;
+  transform:translateX(-50%);width:14px;height:2px;
+  background:var(--teal);border-radius:2px;
+}
+
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-demo-nav{
+  background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+  color:var(--bg-black);border:none;padding:9px 20px;border-radius:8px;
+  font-size:11px;font-weight:700;cursor:pointer;
+  transition:all 0.22s;font-family:var(--mono);
+  letter-spacing:0.8px;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 2px 10px rgba(255,107,0,0.25);
+}
+.btn-demo-nav:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,107,0,0.45);}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;flex-shrink:0;}
+.hamburger span{width:22px;height:2px;background:var(--teal);border-radius:2px;transition:0.3s;display:block;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mobile-nav{
+  display:none;position:fixed;top:var(--nav-h);left:0;width:100%;
+  background:rgba(10,10,10,0.99);backdrop-filter:blur(20px);
+  padding:12px 20px 20px;flex-direction:column;gap:2px;
+  z-index:999;border-bottom:1px solid rgba(255,107,0,0.1);
+  animation:slideDown 0.25s var(--ease-out);
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.mobile-nav.open{display:flex;}
+.mobile-nav button{
+  background:none;border:none;color:var(--txt-secondary);
+  font-size:13px;font-weight:600;padding:13px 12px;
+  border-bottom:1px solid rgba(255,107,0,0.06);
+  cursor:pointer;font-family:var(--mono);text-align:left;
+  text-transform:uppercase;letter-spacing:1px;
+  transition:color 0.2s,background 0.2s;border-radius:6px;
+}
+.mobile-nav button:hover{color:var(--teal);background:rgba(255,107,0,0.05);}
+.mobile-nav .mob-cta{
+  margin-top:8px;background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+  color:var(--bg-black);border:none;padding:13px;
+  border-radius:8px;font-weight:700;font-size:12px;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  font-family:var(--mono);
+}
+
+/* ─── PAGE SYSTEM ─────────────────────────────────────── */
+.page{display:none;min-height:100vh;padding-top:var(--nav-h);}
+.page.active{display:block;animation:pgIn 0.35s var(--ease);}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── SECTION COMMONS ─────────────────────────────────── */
+.label-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--teal);margin-bottom:14px;
+}
+.label-tag::before{content:'';width:20px;height:1px;background:var(--teal);}
+
+.label-tag-blue{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--blue-soft);margin-bottom:14px;
+}
+.label-tag-blue::before{content:'';width:20px;height:1px;background:var(--blue-soft);}
+
+.section-h2{
+  font-family:var(--display);font-size:clamp(28px,3.5vw,52px);
+  font-weight:800;line-height:1.1;letter-spacing:-0.8px;
+  margin-bottom:10px;
+}
+.section-h2.teal{color:var(--teal);}
+.section-h2.dark{color:var(--text-dark);}
+.section-h2.white{color:var(--white);}
+
+.section-divider{width:56px;height:3px;margin:16px 0 28px;border-radius:2px;}
+.divider-teal{background:linear-gradient(90deg,var(--teal),transparent);}
+.divider-blue{background:linear-gradient(90deg,var(--blue-accent),transparent);}
+.divider-center{margin:16px auto 28px;}
+
+.para-dark{color:var(--txt-secondary);line-height:1.85;font-size:17px;}
+.para-light{color:var(--text-mid);line-height:1.85;font-size:17px;}
+
+.container{max-width:var(--max-w);margin:0 auto;padding:0 clamp(16px,4vw,60px);}
+
+/* ─── BUTTONS ─────────────────────────────────────────── */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+  color:var(--bg-black);padding:13px 28px;border-radius:8px;
+  text-decoration:none;font-weight:700;font-size:12px;
+  letter-spacing:0.8px;text-transform:uppercase;
+  transition:all 0.25s;font-family:var(--mono);border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(255,107,0,0.28);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,107,0,0.45);}
+
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid rgba(255,107,0,0.4);color:var(--teal);
+  padding:12px 28px;border-radius:8px;text-decoration:none;
+  font-weight:700;font-size:12px;letter-spacing:0.8px;
+  text-transform:uppercase;transition:all 0.25s;
+  font-family:var(--mono);background:none;cursor:pointer;
+}
+.btn-secondary:hover{background:rgba(255,107,0,0.07);border-color:var(--teal);}
+
+.btn-blue{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--blue-accent);color:var(--white);
+  padding:12px 28px;border-radius:8px;
+  font-weight:700;font-size:12px;letter-spacing:0.8px;
+  text-transform:uppercase;transition:all 0.25s;
+  font-family:var(--mono);border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(80,80,80,0.3);
+}
+.btn-blue:hover{transform:translateY(-2px);background:#444444;box-shadow:0 8px 28px rgba(80,80,80,0.45);}
+
+/* ─── BADGES ─────────────────────────────────────────── */
+.risk-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:20px;
+  font-size:10px;font-weight:700;font-family:var(--mono);letter-spacing:0.5px;
+}
+.risk-teal{background:rgba(255,107,0,0.12);color:var(--teal);border:1px solid rgba(255,107,0,0.3);}
+.risk-amber{background:rgba(255,186,0,0.12);color:#F5A623;border:1px solid rgba(255,186,0,0.25);}
+.risk-red{background:rgba(239,68,68,0.12);color:#EF4444;border:1px solid rgba(239,68,68,0.25);}
+.risk-blue{background:rgba(120,120,120,0.12);color:var(--blue-soft);border:1px solid rgba(120,120,120,0.25);}
+.risk-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+
+/* ─── HERO ──────────────────────────────────────────────── */
+.hero{
+  position:relative;
+  padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,90px);
+  background:var(--bg-black);overflow:hidden;
+  min-height:calc(100vh - var(--nav-h));
+  display:flex;align-items:center;
+}
+.hero-noise{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,107,0,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,107,0,0.04) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;z-index:0;
+}
+.hero-glow-1{
+  position:absolute;top:-200px;right:-100px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(255,107,0,0.08) 0%,transparent 65%);
+  pointer-events:none;z-index:0;
+}
+.hero-glow-2{
+  position:absolute;bottom:-150px;left:-100px;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(80,80,80,0.09) 0%,transparent 65%);
+  pointer-events:none;z-index:0;
+}
+.hero-inner{
+  max-width:var(--max-w);margin:0 auto;
+  padding:0 clamp(16px,4vw,60px);
+  display:grid;grid-template-columns:1.15fr 0.85fr;
+  gap:clamp(30px,5vw,80px);align-items:center;
+  position:relative;z-index:1;width:100%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(255,107,0,0.07);
+  border:1px solid rgba(255,107,0,0.28);
+  color:var(--teal);font-size:10px;font-weight:700;
+  letter-spacing:2.5px;padding:6px 14px 6px 10px;
+  border-radius:4px;text-transform:uppercase;
+  margin-bottom:20px;font-family:var(--mono);
+}
+.hero-badge-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--teal);
+  animation:pulse-dot 1.6s ease-in-out infinite;flex-shrink:0;
+}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.35;transform:scale(0.55);}}
+
+.hero h1{
+  font-family:var(--display);
+  font-size:clamp(38px,4.5vw,68px);
+  line-height:1.06;font-weight:800;
+  letter-spacing:-1.5px;color:var(--white);
+  margin-bottom:10px;
+}
+.hero h1 .teal{color:var(--teal);}
+.hero h1 .blue{color:var(--blue-soft);}
+
+.hero-rule{
+  width:64px;height:3px;
+  background:linear-gradient(90deg,var(--teal),rgba(80,80,80,0.6));
+  margin:20px 0 24px;border-radius:2px;
+}
+.hero-body{
+  color:var(--txt-secondary);font-size:clamp(14px,1.5vw,19px);
+  line-height:1.8;margin-bottom:36px;max-width:540px;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+
+/* Score Card */
+.score-card{
+  background:linear-gradient(145deg,rgba(28,28,28,0.95),rgba(17,17,17,0.98));
+  border:1px solid rgba(255,107,0,0.2);border-radius:18px;
+  padding:32px;position:relative;overflow:hidden;
+  box-shadow:0 24px 70px rgba(0,0,0,0.55),0 0 0 1px rgba(255,107,0,0.05);
+}
+.score-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--teal),var(--blue-accent),transparent);
+}
+.score-card-label{
+  font-family:var(--mono);color:var(--teal);
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;
+}
+.score-card-label::after{content:'';flex:1;height:1px;background:rgba(255,107,0,0.15);}
+.score-row{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.score-row:last-child{border-bottom:none;padding-bottom:0;}
+.score-icon{
+  width:30px;height:30px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:14px;
+}
+.score-icon.teal-bg{background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.2);}
+.score-icon.blue-bg{background:rgba(80,80,80,0.1);border:1px solid rgba(80,80,80,0.2);}
+.score-icon.amber-bg{background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.2);}
+.score-lbl{color:var(--txt-secondary);font-size:13px;flex:1;font-weight:500;}
+.score-val{
+  font-family:var(--display);color:var(--white);
+  font-size:17px;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+.score-big{
+  margin-top:20px;padding-top:20px;
+  border-top:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:center;gap:20px;
+}
+.score-big-num{
+  font-family:var(--display);font-size:48px;
+  font-weight:800;color:var(--teal);line-height:1;
+  text-shadow:0 0 30px rgba(255,107,0,0.4);
+}
+.score-big-info .label{color:var(--white);font-weight:700;font-size:15px;margin-bottom:6px;}
+.score-big-info .sub{color:var(--txt-secondary);font-size:12px;}
+
+/* ─── STATS STRIP ─────────────────────────────────────── */
+.stats-strip{
+  background:linear-gradient(90deg,rgba(17,17,17,1) 0%,rgba(26,26,26,1) 100%);
+  border-top:1px solid rgba(255,107,0,0.08);
+  border-bottom:1px solid rgba(255,107,0,0.08);
+  padding:clamp(36px,5vw,56px) 0;
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:clamp(16px,3vw,40px);text-align:center;
+}
+.stat-blk{position:relative;padding:0 16px;}
+.stat-blk+.stat-blk::before{
+  content:'';position:absolute;left:0;top:10%;height:80%;
+  width:1px;background:rgba(255,107,0,0.1);
+}
+.stat-num{
+  font-family:var(--display);font-size:clamp(32px,4vw,44px);
+  font-weight:800;color:var(--teal);display:block;
+  line-height:1;margin-bottom:8px;
+}
+.stat-txt{color:var(--white);font-size:13px;font-weight:500;line-height:1.5;margin-bottom:6px;}
+.stat-source{font-family:var(--mono);font-size:9px;color:var(--txt-dim);letter-spacing:0.8px;}
+
+/* ─── SECTION LIGHT (Process / How It Works) ─────────── */
+.section-light{
+  background:var(--light-bg);
+  padding:clamp(80px,10vw,120px) 0;
+}
+.process-intro{text-align:center;max-width:780px;margin:0 auto 56px;}
+.process-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:clamp(16px,2.5vw,28px);
+}
+.process-card{
+  background:var(--light-card);border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 4px 24px rgba(0,0,0,0.07);
+  transition:transform 0.3s,box-shadow 0.3s;
+  border:1px solid var(--light-border);
+}
+.process-card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(255,107,0,0.12);}
+.process-card-img{
+  width:100%;height:160px;overflow:hidden;
+  position:relative;background:#C8DDF4;
+}
+.process-card-img img{width:100%;height:100%;object-fit:cover;}
+.process-card-img-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;
+  background:linear-gradient(135deg,rgba(255,107,0,0.1),rgba(80,80,80,0.12));
+}
+.process-card-body{padding:22px 20px;}
+.step-tag{
+  font-family:var(--mono);font-size:9px;font-weight:700;
+  color:var(--teal);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:8px;
+}
+.process-card-body h3{
+  font-family:var(--display);color:var(--text-dark);
+  font-size:17px;font-weight:700;margin-bottom:10px;
+}
+.process-card-body p{color:var(--text-muted);font-size:13.5px;line-height:1.7;}
+
+/* ─── SECTION DARK ────────────────────────────────────── */
+.section-dark{
+  background:var(--bg-dark);
+  padding:clamp(80px,10vw,120px) 0;
+}
+.platform-sub{max-width:760px;margin-bottom:44px;}
+
+/* ─── PLATFORM CARDS ─────────────────────────────────── */
+.platform-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:clamp(16px,2.5vw,28px);
+}
+.platform-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:14px;overflow:hidden;position:relative;
+  transition:all 0.3s;
+}
+.platform-card:hover{border-color:rgba(255,107,0,0.35);box-shadow:0 12px 36px rgba(255,107,0,0.1);}
+.platform-card-img{
+  width:100%;height:160px;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,var(--bg-card),var(--navy));
+}
+.platform-card-img img{width:100%;height:100%;object-fit:cover;}
+.platform-card-img-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;
+}
+.platform-card .inner{padding:24px;}
+.element-badge{
+  display:inline-block;
+  font-family:var(--mono);font-size:9px;font-weight:700;
+  color:var(--teal);letter-spacing:2px;text-transform:uppercase;
+  border:1px solid rgba(255,107,0,0.25);
+  padding:3px 10px;border-radius:4px;margin-bottom:12px;
+  background:rgba(255,107,0,0.05);
+}
+.platform-card .inner h3{
+  font-family:var(--display);color:var(--white);
+  font-size:18px;font-weight:700;margin-bottom:10px;line-height:1.3;
+}
+.platform-card .inner p{color:var(--txt-secondary);font-size:13.5px;line-height:1.72;}
+.more-text{
+  color:var(--txt-secondary);font-size:13px;line-height:1.7;
+  margin-top:14px;display:none;
+}
+.platform-card.open .more-text{display:block;}
+.expand-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:16px;background:none;border:1px solid rgba(255,107,0,0.2);
+  color:var(--teal);font-family:var(--mono);font-size:10px;
+  font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:7px 14px;border-radius:6px;cursor:pointer;
+  transition:all 0.22s;
+}
+.expand-btn:hover{background:rgba(255,107,0,0.07);}
+
+/* ─── ABOUT ───────────────────────────────────────────── */
+.about-hero{
+  background:var(--bg-black);
+  padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,100px);
+}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:start;}
+.about-para{color:var(--txt-secondary);font-size:15.5px;line-height:1.82;margin-bottom:18px;}
+.about-tags{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:10px;margin-top:28px;margin-bottom:32px;
+}
+.feature-tag{
+  background:rgba(255,107,0,0.06);border:1px solid rgba(255,107,0,0.18);
+  border-radius:8px;padding:10px 14px;font-family:var(--mono);
+  font-size:10px;font-weight:600;color:var(--teal);
+  letter-spacing:0.8px;text-transform:uppercase;
+}
+.founder-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:14px;padding:28px;margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.founder-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--teal),var(--blue-accent),transparent);
+}
+.founder-tag{
+  font-family:var(--mono);font-size:9px;font-weight:700;
+  color:var(--teal);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.founder-card h4{font-family:var(--display);color:var(--white);font-size:22px;font-weight:800;margin-bottom:4px;}
+.founder-title{color:var(--txt-secondary);font-size:12px;font-family:var(--mono);margin-bottom:16px;}
+.founder-card p{color:var(--txt-secondary);font-size:14px;line-height:1.75;margin-bottom:14px;}
+
+/* ─── KPI ROW ─────────────────────────────────────────── */
+.kpi-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:clamp(14px,2vw,24px);margin-bottom:44px;
+}
+.kpi-card{
+  background:linear-gradient(145deg,rgba(255,107,0,0.05),rgba(80,80,80,0.06));
+  border:1px solid rgba(255,107,0,0.15);border-radius:12px;
+  padding:22px 18px;text-align:center;
+}
+.kpi-num{
+  font-family:var(--display);font-size:clamp(26px,3vw,36px);
+  font-weight:800;color:var(--teal);margin-bottom:6px;
+}
+.kpi-lbl{color:var(--txt-secondary);font-size:12px;line-height:1.5;font-family:var(--mono);}
+
+/* ─── MARKET CHARTS ───────────────────────────────────── */
+.market-kpi{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:clamp(16px,2.5vw,28px);margin-bottom:44px;
+}
+.mkt-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:14px;padding:28px 24px;
+}
+.mkt-num{
+  font-family:var(--display);font-size:clamp(32px,4vw,44px);
+  font-weight:800;color:var(--teal);line-height:1;margin-bottom:10px;
+}
+.mkt-lbl{color:var(--txt-secondary);font-size:14px;line-height:1.7;margin-bottom:10px;}
+.mkt-source{font-family:var(--mono);font-size:10px;color:var(--txt-dim);letter-spacing:0.5px;}
+.charts-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:clamp(16px,2.5vw,28px);margin-bottom:28px;
+}
+.chart-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:14px;padding:24px;
+}
+.chart-card-full{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:14px;padding:24px;margin-bottom:28px;
+}
+.chart-title{
+  font-family:var(--display);color:var(--white);
+  font-size:16px;font-weight:700;margin-bottom:4px;
+}
+.chart-sub{color:var(--txt-secondary);font-size:12px;font-family:var(--mono);margin-bottom:18px;}
+.chart-wrap{height:240px;position:relative;}
+.chart-wrap-lg{height:360px;position:relative;}
+
+/* ─── PRICING ─────────────────────────────────────────── */
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:clamp(16px,2.5vw,28px);margin-bottom:64px;
+  align-items:start;
+}
+.price-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:16px;padding:32px 28px;position:relative;
+}
+.price-card.featured{
+  border-color:rgba(255,107,0,0.4);
+  box-shadow:0 0 0 1px rgba(255,107,0,0.15),0 20px 60px rgba(255,107,0,0.12);
+}
+.price-card.featured::before{
+  content:'MOST POPULAR';position:absolute;top:-1px;left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--teal),var(--teal-dark));
+  color:var(--bg-black);font-family:var(--mono);font-size:9px;font-weight:700;
+  letter-spacing:2px;padding:5px 16px;border-radius:0 0 8px 8px;
+}
+.price-tier{
+  font-family:var(--mono);font-size:9px;font-weight:700;
+  color:var(--teal);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px;
+}
+.price-card h3{
+  font-family:var(--display);color:var(--white);
+  font-size:22px;font-weight:800;margin-bottom:8px;
+}
+.price-card .desc{color:var(--txt-secondary);font-size:13px;line-height:1.65;margin-bottom:20px;}
+.price-amount{
+  font-family:var(--display);color:var(--white);
+  font-size:48px;font-weight:800;line-height:1;
+}
+.price-amount span{font-size:22px;}
+.price-period{
+  font-family:var(--mono);color:var(--txt-dim);
+  font-size:10px;letter-spacing:1px;margin-top:4px;margin-bottom:20px;
+}
+.price-divider{height:1px;background:rgba(255,107,0,0.1);margin-bottom:20px;}
+.price-features{list-style:none;margin-bottom:28px;}
+.price-features li{
+  display:flex;align-items:flex-start;gap:10px;
+  color:var(--txt-secondary);font-size:13.5px;
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.price-features li:last-child{border-bottom:none;}
+.chk{color:var(--teal);font-size:14px;flex-shrink:0;margin-top:1px;}
+.price-btn{
+  width:100%;padding:13px;border-radius:8px;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  transition:all 0.25s;border:none;
+}
+.price-btn-teal{
+  background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+  color:var(--bg-black);
+  box-shadow:0 4px 16px rgba(255,107,0,0.3);
+}
+.price-btn-teal:hover{box-shadow:0 8px 28px rgba(255,107,0,0.45);transform:translateY(-1px);}
+.price-btn-outline{
+  background:none;color:var(--teal);
+  border:1.5px solid rgba(255,107,0,0.35);
+}
+.price-btn-outline:hover{background:rgba(255,107,0,0.07);}
+
+/* ─── FAQ ────────────────────────────────────────────── */
+.faq-wrap{max-width:780px;margin-bottom:24px;}
+.faq-item{
+  border-bottom:1px solid rgba(255,107,0,0.08);
+}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 0;cursor:pointer;gap:16px;
+}
+.faq-q h4{
+  font-family:var(--display);color:var(--white);
+  font-size:15px;font-weight:700;line-height:1.4;
+}
+.faq-icon{
+  flex-shrink:0;width:28px;height:28px;border-radius:50%;
+  background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--teal);font-size:16px;font-weight:400;
+  transition:transform 0.3s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-body{
+  color:var(--txt-secondary);font-size:14.5px;line-height:1.75;
+  max-height:0;overflow:hidden;
+  transition:max-height 0.35s var(--ease),padding 0.35s;
+}
+.faq-item.open .faq-body{max-height:300px;padding-top:14px;}
+
+/* ─── CONTACT ─────────────────────────────────────────── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:start;}
+.contact-left-para{color:var(--txt-secondary);font-size:15px;line-height:1.75;margin-bottom:16px;}
+.contact-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;}
+.contact-icon{
+  width:40px;height:40px;background:rgba(255,107,0,0.08);
+  border:1px solid rgba(255,107,0,0.2);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.contact-item-text strong{display:block;color:var(--white);font-size:13px;margin-bottom:2px;}
+.contact-item-text span{color:var(--txt-secondary);font-size:13px;}
+.contact-form-card{
+  background:var(--card-bg);border:1px solid rgba(255,107,0,0.15);
+  border-radius:16px;padding:36px;position:relative;overflow:hidden;
+}
+.contact-form-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--teal),var(--blue-accent),transparent);
+}
+.contact-form-card h3{font-family:var(--display);color:var(--white);font-size:22px;font-weight:800;margin-bottom:24px;}
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--txt-dim);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;}
+.form-ctrl{
+  width:100%;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,107,0,0.2);border-radius:8px;
+  padding:12px 16px;color:var(--white);font-size:14px;
+  font-family:var(--font);transition:all 0.25s;outline:none;
+}
+.form-ctrl::placeholder{color:var(--txt-dim);}
+.form-ctrl:focus{border-color:rgba(255,107,0,0.5);background:rgba(255,107,0,0.03);}
+.form-ctrl option{background:var(--bg-card);}
+.ta{resize:vertical;min-height:90px;}
+.form-submit{
+  width:100%;background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+  color:var(--bg-black);border:none;padding:14px;border-radius:8px;
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;cursor:pointer;transition:all 0.25s;
+}
+.form-submit:hover{box-shadow:0 6px 20px rgba(255,107,0,0.38);transform:translateY(-1px);}
+
+/* ─── FOOTER ──────────────────────────────────────────── */
+footer{background:var(--bg-black);border-top:1px solid rgba(255,107,0,0.1);padding:clamp(40px,6vw,80px) 0 28px;}
+.footer-inner{max-width:var(--max-w);margin:0 auto;padding:0 clamp(16px,4vw,60px);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:clamp(30px,5vw,80px);margin-bottom:40px;}
+.footer-logo{font-family:var(--display);color:var(--teal);font-size:20px;font-weight:800;display:block;margin-bottom:14px;}
+.footer-brand p{color:var(--txt-dim);font-size:13px;line-height:1.75;}
+.footer-col h5{font-family:var(--mono);color:var(--white);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;}
+.footer-col a{display:block;color:var(--txt-dim);font-size:13px;margin-bottom:10px;cursor:pointer;transition:color 0.2s;}
+.footer-col a:hover{color:var(--teal);}
+.footer-bottom{border-top:1px solid rgba(255,107,0,0.08);padding-top:20px;display:flex;flex-direction:column;gap:4px;}
+.footer-bottom p{color:var(--txt-dim);font-size:12px;font-family:var(--mono);}
+.footer-bottom span{color:var(--teal);}
+
+/* ─── RESPONSIVE ──────────────────────────────────────── */
+@media(min-width:1400px){
+  :root{--max-w:1300px;}
+  .hero h1{font-size:72px;}
+  .hero-body{font-size:20px;max-width:580px;}
+  .section-h2{font-size:54px;}
+  .para-dark,.para-light{font-size:18px;}
+  .stat-num{font-size:46px;}
+  .process-card-img{height:180px;}
+  .platform-card-img{height:200px;}
+  .chart-wrap{height:300px;}
+  .chart-wrap-lg{height:420px;}
+  .score-big-num{font-size:52px;}
+}
+@media(max-width:900px){
+  .platform-grid{grid-template-columns:repeat(2,1fr);}
+  .pricing-grid{grid-template-columns:1fr 1fr;}
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .market-kpi{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-right .btn-demo-nav{display:none;}
+  .hamburger{display:flex;}
+  .nav-right{gap:0;}
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-inner>div:last-child{display:none;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .process-grid{grid-template-columns:repeat(2,1fr);}
+  .platform-grid{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:28px;}
+  .kpi-card{padding:16px 12px;}
+  .charts-grid{grid-template-columns:1fr;gap:16px;margin-bottom:16px;}
+  .chart-card{padding:16px;}
+  .chart-card-full{padding:16px;margin-bottom:16px;}
+  .chart-wrap{height:200px;}
+  .chart-wrap-lg{height:260px;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .market-kpi{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .process-grid{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr;}
+  .about-tags{grid-template-columns:1fr;}
+  .chart-wrap{height:180px;}
+  .chart-wrap-lg{height:220px;}
+  .chart-title{font-size:14px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar">
+  <a class="nav-logo" href="#" onclick="showPage('home');return false;">
+
+    <!-- logo image removed -->
+
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">the<span>retailbrain</span></span>
+      <span class="nav-logo-sub">Economic OS · UK</span>
+    </div>
+
+  </a>
+  <ul class="nav-links">
+    <li><button id="nav-home" class="active" onclick="showPage('home')">Home</button></li>
+    <li><button id="nav-about" onclick="showPage('about')">About</button></li>
+    <li><button id="nav-platform" onclick="showPage('platform')">Platform</button></li>
+    <li><button id="nav-market" onclick="showPage('market')">Market</button></li>
+    <li><button id="nav-pricing" onclick="showPage('pricing')">Pricing</button></li>
+    <li><button id="nav-contact" onclick="showPage('contact')">Contact</button></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="btn-demo-nav" onclick="showPage('contact')">Book a Demo</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button onclick="showPage('home');closeMobile()">Home</button>
+  <button onclick="showPage('about');closeMobile()">About</button>
+  <button onclick="showPage('platform');closeMobile()">Platform</button>
+  <button onclick="showPage('market');closeMobile()">Market</button>
+  <button onclick="showPage('pricing');closeMobile()">Pricing</button>
+  <button onclick="showPage('contact');closeMobile()">Contact</button>
+  <button class="mob-cta" onclick="showPage('contact');closeMobile()">Book a Demo →</button>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-noise"></div>
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          UK's First AI Retail Economic Operating System 
+        </div>
+        <h1>Sense. <span class="teal">Simulate.</span><br><span class="blue">Act.</span></h1>
+        <div class="hero-rule"></div>
+        <p class="hero-body">theretailbrain converts fragmented sales, inventory, and labour data into real-time prescriptive actions  enabling UK retail groups to stop margin leakage, automate workforce tasking, and run every store on intelligent autopilot with sub-500ms decision latency.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('contact')">Book a Demo →</button>
+          <button class="btn-secondary" onclick="showPage('platform')">Explore Platform</button>
+        </div>
+      </div>
+      <div>
+        <div class="score-card">
+          <div class="score-card-label">Live Retail Intelligence Monitor</div>
+          <div class="score-row">
+            <div class="score-icon teal-bg">📊</div>
+            <span class="score-lbl">Inaction Cost Identified Today</span>
+            <span class="score-val">£4,820</span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon blue-bg">🔗</div>
+            <span class="score-lbl">SKU-Store Links Active</span>
+            <span class="score-val">1.2M/sec</span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon amber-bg">⚡</div>
+            <span class="score-lbl">Markdown Alerts Pending</span>
+            <span class="score-val">14 <span class="risk-badge risk-amber"><span class="risk-dot"></span>Action</span></span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon teal-bg">🛡️</div>
+            <span class="score-lbl">Zero-Trust Edge Status</span>
+            <span class="score-val"><span class="risk-badge risk-teal"><span class="risk-dot"></span>Secure</span></span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon blue-bg">⏱️</div>
+            <span class="score-lbl">Decision-to-Action Latency</span>
+            <span class="score-val">&lt; 500ms</span>
+          </div>
+          <div class="score-big">
+            <div class="score-big-num">92%</div>
+            <div class="score-big-info">
+              <div class="label">Inaction Cost Accuracy</div>
+              <div class="sub"><span class="risk-badge risk-teal"><span class="risk-dot"></span>EDG Active · Autopilot Mode</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-blk">
+          <span class="stat-num">£40M</span>
+          <div class="stat-txt">Annual margin loss per large UK retailer<br>due to decision latency &amp; shadow loss</div>
+          <span class="stat-source">RetailBrain OS Market Analysis 2025</span>
+        </div>
+        <div class="stat-blk">
+          <span class="stat-num">£5bn</span>
+          <div class="stat-txt">Rise in UK retail employment costs in 2025<br>forcing automation of operations</div>
+          <span class="stat-source">British Retail Consortium 2025</span>
+        </div>
+        <div class="stat-blk">
+          <span class="stat-num">£131M</span>
+          <div class="stat-txt">UK Total Addressable Market annually<br>across enterprise, mid-market &amp; grocery</div>
+          <span class="stat-source">theretailbrain TAM Analysis</span>
+        </div>
+        <div class="stat-blk">
+          <span class="stat-num">£149</span>
+          <div class="stat-txt">Entry SaaS price per month<br>full Economic OS access</div>
+          <span class="stat-source">Specialized Tier · theretailbrain</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS (Process Section  EXACTLY same model) -->
+  <section class="section-light">
+    <div class="container">
+      <div class="process-intro">
+        <div class="label-tag-blue">How It Works</div>
+        <h2 class="section-h2 dark">From Fragmented Retail Data to Prescriptive Action in Milliseconds</h2>
+        <div class="section-divider divider-blue"></div>
+        <p class="para-light">Every theretailbrain deployment follows a proven four-stage intelligence journey  from data ingestion and economic graph construction, to counterfactual simulation, and precise "Next Best Action" delivery to store handhelds  all without requiring data science expertise from your trading or operations team.</p>
+      </div>
+      <div class="process-grid">
+
+  <!-- STEP 01 -->
+  <div class="process-card">
+    <div class="process-card-img">
+      <img src="brain1.jpg"
+           style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+    </div>
+
+    <div class="process-card-body">
+      <div class="step-tag">STEP 01</div>
+      <h3>Sense &amp; Ingest</h3>
+
+      <p>
+        Pull real-time data from POS, ERP, WMS, and workforce systems. Structured ingestion with completeness checks ensures no critical operational signal is missed before intelligence processing begins.
+      </p>
+    </div>
+  </div>
+
+  <!-- STEP 02 -->
+  <div class="process-card">
+    <div class="process-card-img">
+      <img src="brain2.jpg"
+           style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+    </div>
+
+    <div class="process-card-body">
+      <div class="step-tag">STEP 02</div>
+      <h3>Graph &amp; Model</h3>
+
+      <p>
+        The Economic Decision Graph maps SKU-store-brand interdependencies using Graph Neural Networks preventing local optimisation from damaging wider retail profitability.
+      </p>
+    </div>
+  </div>
+
+  <!-- STEP 03 -->
+  <div class="process-card">
+    <div class="process-card-img">
+      <img src="brain3.jpg"
+           style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+    </div>
+
+    <div class="process-card-body">
+      <div class="step-tag">STEP 03</div>
+      <h3>Simulate &amp; Score</h3>
+
+      <p>
+        The Retail Economic Twin runs thousands of counterfactual simulations comparing markdowns, transfers, and labour shifts before any real-world execution occurs.
+      </p>
+    </div>
+  </div>
+
+  <!-- STEP 04 -->
+  <div class="process-card">
+    <div class="process-card-img">
+      <img src="brain4.jpg"
+           style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+    </div>
+
+    <div class="process-card-body">
+      <div class="step-tag">STEP 04</div>
+      <h3>Act &amp; Learn</h3>
+
+      <p>
+        Deliver next-best-action directives to retail teams in under 500ms while continuously improving recommendations through the Action-Response Memory Loop.
+      </p>
+    </div>
+  </div>
+
+</div>
+  </section>
+
+<!-- CORE CAPABILITIES -->
+<section class="section-dark">
+  <div class="container">
+    <div class="label-tag">Core Capabilities</div>
+    <h2 class="section-h2 white">Five Intelligence Engines. One Economic Operating System.</h2>
+    <div class="section-divider divider-teal"></div>
+
+    <p class="para-dark platform-sub">
+      theretailbrain combines five proprietary AI engines into a single retail decision layer  the only platform that unifies the Economic Decision Graph, Counterfactual Simulation, Explainable Inaction Costing, Zero-Trust Edge resilience, and Agentic Learning into one prescriptive retail intelligence infrastructure for UK multi-brand groups and grocery networks.
+    </p>
+
+    <div class="platform-grid">
+
+      <!-- ENGINE 01 -->
+      <div class="platform-card">
+        <div class="platform-card-img">
+          <img src="brain5.jpg"
+               style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+        </div>
+
+        <div class="inner">
+          <div class="element-badge">Engine 01</div>
+          <h3>Economic Decision Graph</h3>
+
+          <p>
+            GNN-based engine modelling non-linear interdependencies across SKU, store, and brand levels. Captures propagation effects ensuring local wins never cause group-wide margin erosion before they happen.
+          </p>
+
+          <div class="more-text">
+            Patent-pending architecture combining graph neural networks with causal inference. Maps pricing, inventory, and labour interdependencies in a unified retail intelligence structure processing 1M+ SKU-store combinations per second with sub-500ms inference latency.
+          </div>
+
+          <button class="expand-btn" onclick="toggleCard(this)">Learn More ↓</button>
+        </div>
+      </div>
+
+      <!-- ENGINE 02 -->
+      <div class="platform-card">
+        <div class="platform-card-img">
+          <img src="brain6.jpg"
+               style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+        </div>
+
+        <div class="inner">
+          <div class="element-badge">Engine 02</div>
+          <h3>Counterfactual Retail Twin</h3>
+
+          <p>
+            GAN-based simulation layer running parallel what-if scenarios  transfer vs markdown vs labour shift before physical execution begins.
+          </p>
+
+          <div class="more-text">
+            Synthetic scenario engine evaluates hundreds of intervention paths simultaneously, outputting the margin-optimal recommendation with confidence scoring making high-risk retail decisions mathematically safer before deployment.
+          </div>
+
+          <button class="expand-btn" onclick="toggleCard(this)">Learn More ↓</button>
+        </div>
+      </div>
+
+      <!-- ENGINE 03 -->
+      <div class="platform-card">
+        <div class="platform-card-img">
+          <img src="brain7.jpg"
+               style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+        </div>
+
+        <div class="inner">
+          <div class="element-badge">Engine 03</div>
+          <h3>Explainable Inaction Costing</h3>
+
+          <p>
+            Quantifies the financial penalty of operational delay for every SKU transforming the platform into active margin-protection infrastructure.
+          </p>
+
+          <div class="more-text">
+            Proprietary EIC algorithms calculate shadow losses across pricing delay, stock imbalance, and labour inefficiency simultaneously. Every alert displays the precise £ cost of inaction per hour.
+          </div>
+
+          <button class="expand-btn" onclick="toggleCard(this)">Learn More ↓</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  </section>
+
+</div><!-- end page home -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: ABOUT
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <section class="about-hero">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="label-tag">Our Mission</div>
+          <h2 class="section-h2 teal">Retail Intelligence Built from 15+ Years of Senior Flagship Leadership</h2>
+          <div class="section-divider divider-teal"></div>
+          <p class="about-para">theretailbrain was born from a critical, observed failure: UK multi-brand retail groups manage commercial decisions using fragmented dashboards, retrospective spreadsheets, and siloed ERP systems  with no systematic way to convert real-time operational data into precise, cross-functional prescriptive actions that respect physical store constraints.</p>
+          <p class="about-para">Our platform transforms retail management from a reactive, manual trading process into a proactive, simulation-driven "Economic Operating System." We don't just report what happened  we model the interdependencies between every SKU, store, and labour resource, running thousands of simulations to deliver the single best commercial action before the margin window closes.</p>
+          <p class="about-para">Founded by a senior M&amp;S Oxford Street flagship leader and a Data Science MSc engineer  theretailbrain is 15 years of operational common sense encoded into prescriptive AI, built specifically for the 4,800+ retail groups facing the UK's £5 billion workforce reckoning.</p>
+          <div class="about-tags">
+            <div class="feature-tag">Economic Decision Graph (EDG)</div>
+            <div class="feature-tag">Causal ML · GNN Architecture</div>
+            <div class="feature-tag">Explainable Inaction Costing</div>
+            <div class="feature-tag">GAN Counterfactual Simulation</div>
+            <div class="feature-tag">Zero-Trust Edge Resilience</div>
+            <div class="feature-tag">Action-Response Memory Loop</div>
+            <div class="feature-tag">EU AI Act 2024 · GDPR Compliant</div>
+            <div class="feature-tag">Patent-Pending IP Portfolio</div>
+          </div>
+        </div>
+        <div>
+          <div class="founder-card">
+            <div class="founder-tag">Co-Founder &amp; CEO</div>
+            <h4>Nagaraju Reddyraju</h4>
+            <div class="founder-title">Senior Retail Operations Leader · Commercial Strategist · Platform Visionary</div>
+            <p>Over 15 years of multi-site and flagship leadership across high-volume and premium retail environments, currently leading multi-concept operations at the Marks &amp; Spencer Oxford Street flagship. Deep expertise in labour cost control, P&amp;L management, and inventory optimization across enterprise retail groups.</p>
+            <p>Nagaraju directs the "Operational Common Sense" of the AI algorithms  ensuring theretailbrain respects physical retail constraints like floor space and labour capacity that generic "black-box" platforms ignore. His background managing multi-million-pound retail budgets forms the commercial backbone of the platform's Inaction Costing logic.</p>
+            <button class="btn-primary" onclick="showPage('contact')">Contact Founder →</button>
+          </div>
+
+          <div class="founder-card">
+            <div class="founder-tag">Co-Founder &amp; Lead Developer</div>
+            <h4>Preethi Debli</h4>
+            <div class="founder-title">MSc Data Science · Full-Stack Engineer · AI Architecture Lead</div>
+            <p>Data Science graduate with 8+ years designing scalable, high-performance web applications across enterprise systems. Expertise in data engineering, cloud infrastructure (Azure/AWS), Kubernetes orchestration, and predictive modelling ensures theretailbrain's technical excellence and enterprise-grade security architecture.</p>
+            <p>Preethi engineered the GNN-based Economic Decision Graph, the Zero-Trust Edge synchronization layer, and the Blackout-proof offline inference capability  maintaining the platform's 99.95% operational uptime and &lt;500ms decision latency at scale.</p>
+            <button class="btn-primary" onclick="showPage('market')">View Market Opportunity →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page about -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: PLATFORM
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-platform">
+  <section class="section-dark" style="padding-top:clamp(80px,12vw,120px);">
+    <div class="container">
+      <div class="label-tag">The Platform</div>
+      <h2 class="section-h2 white">Every Layer of theretailbrain's Decision Intelligence</h2>
+      <div class="section-divider divider-teal"></div>
+      <p class="para-dark platform-sub">theretailbrain is a cloud-native B2B SaaS platform built on a modular architecture  React Native store-manager interfaces, FastAPI decision engine, Zero-Trust Edge-to-Cloud synchronization, and UK-sovereign data infrastructure  designed to serve multi-brand groups, mid-market chains, and grocery networks without requiring data science expertise on-site.</p>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-num">&lt;500ms</div>
+          <div class="kpi-lbl">Decision-to-execution latency</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">98.5%</div>
+          <div class="kpi-lbl">Gross margin · Software model</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">£25K</div>
+          <div class="kpi-lbl">Enterprise client LTV · 3yr estimate</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">TRL 7</div>
+          <div class="kpi-lbl">System prototype · Operational validation</div>
+        </div>
+      </div>
+
+      <div class="platform-grid">
+
+  <!-- MODULE 01 -->
+  <div class="platform-card">
+    <div class="platform-card-img">
+      <img src="brain8.jpg"
+           style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+    </div>
+
+    <div class="inner">
+      <div class="element-badge">Module 01</div>
+      <h3>Economic Decision Graph Engine</h3>
+
+      <p>
+        GNN-based engine processing non-linear interdependencies between pricing, inventory, and labour across fragmented retail silos.
+      </p>
+
+      <div class="more-text">
+        Built with PyTorch and Deep Graph Library (DGL), processing 1M+ SKU-store combinations per second with real-time orchestration.
+      </div>
+
+      <button class="expand-btn" onclick="toggleCard(this)">Expand ↓</button>
+    </div>
+  </div>
+
+  <!-- MODULE 02 -->
+  <div class="platform-card">
+    <div class="platform-card-img">
+      <img src="brain9.jpg"
+           style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+    </div>
+
+    <div class="inner">
+      <div class="element-badge">Module 02</div>
+      <h3>Counterfactual Retail Twin</h3>
+
+      <p>
+        GAN-powered simulation pipeline running parallel what-if scenarios before physical execution begins.
+      </p>
+
+      <div class="more-text">
+        High-speed Economic Twin processor reducing the failure rate of store-level initiatives through simulation intelligence.
+      </div>
+
+      <button class="expand-btn" onclick="toggleCard(this)">Expand ↓</button>
+    </div>
+  </div>
+
+  <!-- MODULE 03 -->
+  <div class="platform-card">
+    <div class="platform-card-img">
+      <img src="brain10.jpg"
+           style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+    </div>
+
+    <div class="inner">
+      <div class="element-badge">Module 03</div>
+      <h3>Explainable Inaction Costing</h3>
+
+      <p>
+        Patent-pending algorithm quantifying the financial penalty of operational delay across every SKU and store cluster.
+      </p>
+
+      <div class="more-text">
+        Calculates shadow losses across pricing delay, stock imbalance, and labour inefficiency simultaneously.
+      </div>
+
+      <button class="expand-btn" onclick="toggleCard(this)">Expand ↓</button>
+    </div>
+  </div>
+
+  <!-- MODULE 04 -->
+  <div class="platform-card">
+    <div class="platform-card-img">
+      <img src="brain11.jpg"
+           style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+    </div>
+
+    <div class="inner">
+      <div class="element-badge">Module 04</div>
+      <h3>Zero-Trust Edge Architecture</h3>
+
+      <p>
+        Blackout-proof offline inference capability keeps retail intelligence active during outages and cyber incidents.
+      </p>
+
+      <div class="more-text">
+        Secure cloud-to-edge infrastructure with AWS KMS encryption and compliance-ready deployment architecture.
+      </div>
+
+      <button class="expand-btn" onclick="toggleCard(this)">Expand ↓</button>
+    </div>
+  </div>
+
+  <!-- MODULE 05 -->
+  <div class="platform-card">
+    <div class="platform-card-img">
+      <img src="brain12.jpg"
+           style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+    </div>
+
+    <div class="inner">
+      <div class="element-badge">Module 05</div>
+      <h3>Action-Response Memory Loop</h3>
+
+      <p>
+        Reinforcement learning engine continuously improving recommendations using real execution outcomes.
+      </p>
+
+      <div class="more-text">
+        Adapts to seasonal shifts, evolving consumer behaviour, and retail volatility without manual retraining.
+      </div>
+
+      <button class="expand-btn" onclick="toggleCard(this)">Expand ↓</button>
+    </div>
+  </div>
+
+  <!-- MODULE 06 -->
+  <div class="platform-card">
+    <div class="platform-card-img">
+      <img src="brain13.jpg"
+           style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+    </div>
+
+    <div class="inner">
+      <div class="element-badge">Module 06</div>
+      <h3>Precision Tasking Interface</h3>
+
+      <p>
+        React Native mobile interface delivering real-time directives directly to store managers and operators.
+      </p>
+
+      <div class="more-text">
+        Provides both local execution guidance and central office control-tower visibility across the retail estate.
+      </div>
+
+      <button class="expand-btn" onclick="toggleCard(this)">Expand ↓</button>
+    </div>
+  </div>
+
+</div>
+  </section>
+</div><!-- end page platform -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: MARKET
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-market">
+  <section class="section-dark" style="padding-top:clamp(80px,12vw,120px);">
+    <div class="container">
+      <div class="label-tag">Market Analysis</div>
+      <h2 class="section-h2 white">A £131M UK Problem. 4,800 Retail Groups. Zero Direct Competition.</h2>
+      <div class="section-divider divider-teal"></div>
+      <p class="para-dark" style="max-width:700px;margin-bottom:40px;">The UK presents a structurally urgent market opportunity for theretailbrain. With 4,800+ viable retail groups currently losing billions to "Decision Latency," and a post-2024 "Workforce Reckoning" adding £5 billion in employment costs, the demand for prescriptive retail intelligence is both immediate and entirely unaddressed by any existing UK platform combining Causal AI, Edge resilience, and Inaction Costing.</p>
+
+      <div class="market-kpi">
+        <div class="mkt-card">
+          <div class="mkt-num">£4.8bn</div>
+          <div class="mkt-lbl">Projected UK retail tech market by 2028  growing at 7.2% CAGR as retailers shift from dashboards to active decision engines</div>
+          <div class="mkt-source">UK Retail Technology Market Analysis</div>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-num">4,800+</div>
+          <div class="mkt-lbl">Viable UK retail groups currently losing an estimated £10M–£40M annually each to decision latency and operational shadow loss</div>
+          <div class="mkt-source">theretailbrain Market Sizing 2025</div>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-num">168</div>
+          <div class="mkt-lbl">Institutional clients needed to reach £1M ARR at ARPU of £4,974  representing just 3.5% of addressable enterprise retail groups</div>
+          <div class="mkt-source">theretailbrain Revenue Model</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">UK Retail Sector  Annual Margin Loss by Tier</div>
+          <div class="chart-sub">Estimated annual shadow loss per organisation due to decision latency</div>
+          <div class="chart-wrap"><canvas id="chartSector"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Root Causes of Retail Margin Erosion</div>
+          <div class="chart-sub">Primary sources of avoidable margin leakage in UK multi-brand retail</div>
+          <div class="chart-wrap"><canvas id="chartRootCause"></canvas></div>
+        </div>
+      </div>
+
+      <div class="chart-card-full">
+        <div class="chart-title">Competitive Positioning  UK Retail AI Landscape</div>
+        <div class="chart-sub">theretailbrain vs. existing global platforms across key Decision Intelligence capability dimensions</div>
+        <div class="chart-wrap-lg"><canvas id="chartRadar"></canvas></div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">Global Retail AI Market Growth</div>
+          <div class="chart-sub">AI in retail market expansion trajectory (USD Billion) 2023–2030</div>
+          <div class="chart-wrap"><canvas id="chartGrowth"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">theretailbrain vs Competitors  Capability Score</div>
+          <div class="chart-sub">Feature coverage comparison across retail decision intelligence dimensions</div>
+          <div class="chart-wrap"><canvas id="chartPerf"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page market -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: PRICING
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-pricing">
+  <section style="background:var(--bg-black);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,100px);">
+    <div class="container">
+      <div class="label-tag">Pricing Plans</div>
+      <h2 class="section-h2 teal">Prescriptive Retail Intelligence at Democratised Pricing</h2>
+      <div class="section-divider divider-teal"></div>
+      <p class="para-dark" style="max-width:640px;margin-bottom:48px;">Four subscription tiers designed to serve every retail tier from boutique groups to enterprise conglomerates. All plans include the full Economic Decision Graph, Inaction Costing alerts, and Precision Tasking interface. No data science team required. No expensive consulting retainers needed.</p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">Specialized Tier</div>
+          <h3>Boutique</h3>
+          <p class="desc">For boutique groups and specialized multi-brand retailers seeking real-time SKU intelligence and prescriptive tasking.</p>
+          <span class="price-amount">£<span>149</span></span>
+          <div class="price-period">/ MONTH · BILLED MONTHLY</div>
+          <div class="price-divider"></div>
+          <ul class="price-features">
+            <li><span class="chk">✓</span> Core EDG access &amp; real-time tasking</li>
+            <li><span class="chk">✓</span> Inaction Cost alerts per SKU</li>
+            <li><span class="chk">✓</span> POS &amp; inventory data ingestion</li>
+            <li><span class="chk">✓</span> Basic counterfactual simulation</li>
+            <li><span class="chk">✓</span> Mobile Precision Tasking app</li>
+            <li><span class="chk">✓</span> 5 platform users</li>
+          </ul>
+          <button class="price-btn price-btn-outline" onclick="showPage('contact')">Get Started</button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="price-tier">Professional Tier</div>
+          <h3>Mid-Market</h3>
+          <p class="desc">For regional chains and mid-market groups requiring full simulation, labour orchestration, and cloud analytics.</p>
+          <span class="price-amount">£<span>2,900</span></span>
+          <div class="price-period">/ MONTH · BILLED MONTHLY</div>
+          <div class="price-divider"></div>
+          <ul class="price-features">
+            <li><span class="chk">✓</span> Full counterfactual simulation layer</li>
+            <li><span class="chk">✓</span> Labour orchestration module</li>
+            <li><span class="chk">✓</span> Multi-site EDG propagation modelling</li>
+            <li><span class="chk">✓</span> Action-Response Memory Loop</li>
+            <li><span class="chk">✓</span> Advanced cloud analytics dashboard</li>
+            <li><span class="chk">✓</span> Priority ERP integration support</li>
+            <li><span class="chk">✓</span> 25 platform users</li>
+          </ul>
+          <button class="price-btn price-btn-teal" onclick="showPage('contact')">Start Free Pilot</button>
+        </div>
+
+        <div class="price-card">
+          <div class="price-tier">Enterprise Tier</div>
+          <h3>Enterprise Group</h3>
+          <p class="desc">For Tier-1 multi-brand conglomerates managing group-wide margin and cross-territory inventory orchestration.</p>
+          <span class="price-amount">£<span>12,500</span></span>
+          <div class="price-period">/ MONTH · CUSTOM PRICING</div>
+          <div class="price-divider"></div>
+          <ul class="price-features">
+            <li><span class="chk">✓</span> Full API integration (Oracle, SAP)</li>
+            <li><span class="chk">✓</span> White-label Precision Tasking interface</li>
+            <li><span class="chk">✓</span> Control Tower central trading view</li>
+            <li><span class="chk">✓</span> Zero-Trust Edge-AI node deployment</li>
+            <li><span class="chk">✓</span> ISO 27001 &amp; PCI DSS compliance pack</li>
+            <li><span class="chk">✓</span> 24/7 strategic support &amp; SLA</li>
+            <li><span class="chk">✓</span> Unlimited users + SSO</li>
+          </ul>
+          <button class="price-btn price-btn-outline" onclick="showPage('contact')">Contact Sales</button>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="label-tag">FAQ</div>
+      <h3 style="font-family:var(--display);color:var(--teal);font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:28px;letter-spacing:-0.3px;">Common Questions</h3>
+      <div class="faq-wrap">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            <h4>Do I need a data science team to use theretailbrain?</h4>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-body">No. theretailbrain is specifically designed for trading managers, area directors, and operations leads without AI or data science backgrounds. The Precision Tasking interface delivers clear, data-backed directives in plain language  "Transfer 40 units of SKU X from Store B to Store A"  without exposing any model complexity. Our design principle: a store manager should be able to act on Inaction Cost alerts without any technical training.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            <h4>How is theretailbrain different from Blue Yonder or RELEX?</h4>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-body">Legacy platforms like Blue Yonder and RELEX are primarily descriptive  they show what happened historically and provide batch-processed forecasts. theretailbrain is prescriptive: it delivers sub-500ms "Next Best Action" directives in real time. Crucially, we are the only platform that synchronises markdowns, stock transfers, and labour allocation within a single unified Economic Decision Graph  and the only one with Blackout-proof Zero-Trust Edge resilience for physical stores that lack stable cloud connectivity.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            <h4>What does "Explainable Inaction Costing" mean in practice?</h4>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-body">Every recommendation theretailbrain makes is accompanied by a quantified "cost of not acting"  for example, "Delaying this markdown by 24 hours will cost an estimated £340 in lost margin." This transforms the platform from an optional analytics dashboard into a mandatory financial necessity. Unlike "black box" AI, every alert includes the transparent economic logic behind it, building institutional trust and removing the "trust gap" that prevents AI adoption at the trading floor level.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            <h4>How does the platform handle cloud outages or poor store connectivity?</h4>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-body">theretailbrain's Zero-Trust Edge Architecture enables "Blackout-proof" local inference  the AI continues processing and delivering prescriptive tasks directly on store-level hardware (NVIDIA Jetson/Raspberry Pi 4+) without requiring constant cloud connectivity. All commercial logic is encrypted locally within the Zero-Trust edge device, ensuring brand-level commercial secrets are never exposed during synchronization. This is a critical differentiator for high-traffic flagship hubs and rural retail clusters with unreliable connectivity.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            <h4>Can I pilot theretailbrain before committing to a subscription?</h4>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-body">Yes  theretailbrain is currently recruiting 5–10 UK institutional pilot partners for a structured 12-week validation programme at flagship or regional sites. Participants receive full platform access, founder-led onboarding, and direct input into the product roadmap. We're targeting mid-market chains and Tier-1 enterprise groups managing complex stock balancing challenges, seasonal markdown pressure, or high labour cost environments. Contact us to apply for a pilot position.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page pricing -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: CONTACT
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+
+  <section style="background:var(--bg-black);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,100px);">
+
+    <div class="container">
+
+      <div class="contact-grid">
+
+        <!-- LEFT CONTENT -->
+        <div>
+
+          <div class="label-tag">Get In Touch</div>
+
+          <h2 class="section-h2 white">
+            Join the <span style="color:var(--teal);">theretailbrain</span>
+            Pilot Programme
+          </h2>
+
+          <div class="section-divider divider-teal"></div>
+
+          <p class="contact-left-para">
+            theretailbrain is currently recruiting 5–10 UK institutional pilot partners for a structured 12-week validation programme across flagship retail sites, grocery networks, and multi-brand trading groups.
+          </p>
+
+          <p class="contact-left-para" style="margin-bottom:28px;">
+            Book a live platform walkthrough to discover how theretailbrain transforms fragmented reporting into a real-time Economic Operating System using AI-driven pricing intelligence, labour optimisation, and operational forecasting.
+          </p>
+
+          <div class="contact-item">
+            <div class="contact-icon">🌐</div>
+
+            <div class="contact-item-text">
+              <strong>Website</strong>
+              <span>theretailbrain.co.uk</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+
+            <div class="contact-item-text">
+              <strong>Headquarters</strong>
+              <span>London, United Kingdom</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🛡️</div>
+
+            <div class="contact-item-text">
+              <strong>Infrastructure</strong>
+              <span>UK Sovereign Cloud · Zero-Trust Edge AI</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📊</div>
+
+            <div class="contact-item-text">
+              <strong>Focus Areas</strong>
+              <span>Retail AI · Margin Intelligence · Store Optimisation</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">✅</div>
+
+            <div class="contact-item-text">
+              <strong>Compliance</strong>
+              <span>EU AI Act · UK GDPR · PCI DSS · ISO 27001 Aligned</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CONTACT FORM -->
+        <form class="contact-form-card"
+              action="https://api.web3forms.com/submit"
+              method="POST">
+
+          <!-- Web3Forms Access Key -->
+          <input type="hidden"
+                 name="access_key"
+                 value="6e3a4738-55bf-4ebc-b097-954f6454707a">
+
+          <!-- Optional -->
+          <input type="hidden"
+                 name="subject"
+                 value="New theretailbrain Demo Request">
+
+          <input type="hidden"
+                 name="from_name"
+                 value="theretailbrain Website">
+
+          <h3>Book a Demo</h3>
+
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+
+            <input type="text"
+                   name="name"
+                   class="form-ctrl"
+                   placeholder="Your full name"
+                   required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Company / Retail Group</label>
+
+            <input type="text"
+                   name="company"
+                   class="form-ctrl"
+                   placeholder="Your company or retail group"
+                   required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Business Email</label>
+
+            <input type="email"
+                   name="email"
+                   class="form-ctrl"
+                   placeholder="you@retailgroup.co.uk"
+                   required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Retail Sector</label>
+
+            <select name="sector"
+                    class="form-ctrl"
+                    required>
+
+              <option value="">Select your sector</option>
+              <option>Enterprise Multi-Brand Group</option>
+              <option>Regional Retail Chain</option>
+              <option>Grocery / FMCG Network</option>
+              <option>Fashion / Apparel Retail</option>
+              <option>Convenience & Forecourt Retail</option>
+              <option>Independent Retail Group</option>
+              <option>Other</option>
+
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Store Locations</label>
+
+            <select name="stores"
+                    class="form-ctrl"
+                    required>
+
+              <option value="">Select store count</option>
+              <option>1–10 stores</option>
+              <option>10–50 stores</option>
+              <option>50–200 stores</option>
+              <option>200+ stores</option>
+
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Operational Challenge</label>
+
+            <textarea name="message"
+                      class="form-ctrl ta"
+                      required
+                      placeholder="Describe your pricing, stock, labour, forecasting, or operational efficiency challenges..."></textarea>
+          </div>
+
+          <button class="form-submit"
+                  type="submit">
+
+            Submit Demo Request →
+
+          </button>
+
+          <div id="formSuccess"
+               style="display:none;margin-top:16px;background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.3);border-radius:8px;padding:14px;color:var(--teal);font-size:13px;text-align:center;font-family:var(--mono);">
+
+            ✓ Thank you! Our team will contact you within 24 hours.
+
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">theretailbrain</span>
+        <p>The UK's first AI-powered "Economic Operating System" for retail  transforming fragmented sales, stock, and labour data into real-time prescriptive actions using a proprietary Economic Decision Graph, Counterfactual Retail Twin, and Explainable Inaction Costing to help UK retail groups stop margin leakage, automate workforce tasking, and protect commercial performance at scale.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <a onclick="showPage('platform')">Economic Decision Graph</a>
+        <a onclick="showPage('platform')">Counterfactual Simulation</a>
+        <a onclick="showPage('platform')">Inaction Costing Engine</a>
+        <a onclick="showPage('platform')">Zero-Trust Edge Architecture</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a onclick="showPage('about')">About theretailbrain</a>
+        <a onclick="showPage('market')">Market Analysis</a>
+        <a onclick="showPage('pricing')">Pricing &amp; Plans</a>
+        <a onclick="showPage('contact')">Book a Demo</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span>theretailbrain</span> · London, UK · EU AI Act Compliant · Zero-Trust Secure · GDPR &amp; PCI DSS Aligned</p>
+      <p><span>theretailbrain.co.uk</span> · Innovator Founder Visa Application · Strictly Confidential</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+/* ─── PAGE NAV ───────────────────────────────── */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  const pg=document.getElementById('page-'+name);
+  if(pg){pg.classList.add('active');}
+  const btn=document.getElementById('nav-'+name);
+  if(btn){btn.classList.add('active');}
+  window.scrollTo({top:0,behavior:'instant'});
+  if(name==='market'&&!window.marketChartsLoaded){initMarketCharts();window.marketChartsLoaded=true;}
+}
+
+function toggleCard(btn){
+  const card=btn.closest('.platform-card');
+  const isOpen=card.classList.contains('open');
+  document.querySelectorAll('.platform-card').forEach(c=>{
+    c.classList.remove('open');
+    const eb=c.querySelector('.expand-btn');
+    if(eb){eb.textContent=eb.textContent.includes('Expand')?'Expand ↓':'Learn More ↓';}
+  });
+  if(!isOpen){
+    card.classList.add('open');
+    btn.textContent=btn.textContent.includes('Expand')?'Collapse ↑':'Show Less ↑';
+  }
+}
+
+function toggleFAQ(el){
+  el.parentElement.classList.toggle('open');
+}
+
+function closeMobile(){
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+document.getElementById('hamburger').addEventListener('click',function(){
+  this.classList.toggle('open');
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+
+function handleSubmit(e){
+  e.preventDefault();
+  document.getElementById('formSuccess').style.display='block';
+}
+
+/* ─── CHART THEME ────────────────────────────── */
+const TEAL='rgba(255,107,0,1)';
+const TEAL2='rgba(255,107,0,0.75)';
+const TEAL3='rgba(255,107,0,0.4)';
+const BLUE='rgba(80,80,80,0.9)';
+const BLUE2='rgba(120,120,120,0.7)';
+const GRID='rgba(255,255,255,0.06)';
+const MUTED='rgba(170,170,170,0.8)';
+
+Chart.defaults.font.family="'IBM Plex Mono', monospace";
+Chart.defaults.font.size=11;
+Chart.defaults.color=MUTED;
+
+/* ─── MARKET CHARTS ──────────────────────────── */
+function initMarketCharts(){
+  // Sector Margin Loss
+  new Chart(document.getElementById('chartSector').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['Enterprise Groups','Grocery Networks','Mid-Market Chains','Fashion/Apparel','Boutique Groups','Electronics'],
+      datasets:[{
+        label:'Estimated Annual Shadow Loss (£M)',
+        data:[40,28,18,14,8,6],
+        backgroundColor:[TEAL,TEAL2,TEAL3,'rgba(255,107,0,0.25)',BLUE2,BLUE],
+        borderRadius:5,barPercentage:0.6
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>'£'+v+'M'}},y:{grid:{display:false},ticks:{color:MUTED,font:{size:10}}}}}
+  });
+
+  // Root Cause Erosion
+  new Chart(document.getElementById('chartRootCause').getContext('2d'),{
+    type:'doughnut',
+    data:{
+      labels:['Markdown Timing (34%)','Stock Imbalance (28%)','Labour Inefficiency (22%)','Decision Latency (18%)','Data Fragmentation (40%)'],
+      datasets:[{
+        data:[34,28,22,18,40],
+        backgroundColor:[TEAL,'rgba(255,107,0,0.7)',TEAL3,'rgba(80,80,80,0.65)','rgba(120,120,120,0.5)'],
+        borderColor:['rgba(255,107,0,0.9)','rgba(255,107,0,0.7)','rgba(255,107,0,0.45)','rgba(80,80,80,0.7)','rgba(120,120,120,0.55)'],
+        borderWidth:1.5
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:10,font:{size:10}}}}}
+  });
+
+  // Radar Competitive
+  new Chart(document.getElementById('chartRadar').getContext('2d'),{
+    type:'radar',
+    data:{
+      labels:['Real-Time Prescriptive','Inaction Costing','Counterfactual Sim','Labour Orchestration','Zero-Trust Edge','Agentic Learning'],
+      datasets:[
+        {label:'theretailbrain',data:[5,5,5,5,5,5],backgroundColor:'rgba(255,107,0,0.12)',borderColor:TEAL,borderWidth:2,pointBackgroundColor:TEAL},
+        {label:'Blue Yonder (USA)',data:[2,1,1,1,1,1],backgroundColor:'rgba(80,80,80,0.07)',borderColor:BLUE2,borderWidth:1.5,pointBackgroundColor:BLUE2},
+        {label:'RELEX Solutions (FI)',data:[2,1,2,1,1,2],backgroundColor:'rgba(130,130,130,0.06)',borderColor:'rgba(130,130,130,0.5)',borderWidth:1.5,pointBackgroundColor:'rgba(130,130,130,0.5)'},
+        {label:'SymphonyAI (USA)',data:[2,2,1,2,1,2],backgroundColor:'rgba(100,100,100,0.06)',borderColor:'rgba(100,100,100,0.5)',borderWidth:1.5,pointBackgroundColor:'rgba(100,100,100,0.5)'},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:14,font:{size:10}}}},scales:{r:{backgroundColor:'rgba(255,107,0,0.01)',grid:{color:GRID},pointLabels:{color:MUTED,font:{size:10}},ticks:{display:false},min:0,max:5}}}
+  });
+
+  // Market Growth
+  new Chart(document.getElementById('chartGrowth').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['2022','2023','2024','2025','2026','2027','2028','2030'],
+      datasets:[
+        {label:'Global AI in Retail (USD B)',data:[28,31,38,45,52,60,70,90],backgroundColor:BLUE,borderRadius:5,barPercentage:0.55},
+        {type:'line',label:'UK Prescriptive AI Adoption %',data:[null,5,9,14,21,28,36,50],borderColor:TEAL,borderWidth:2,yAxisID:'y2',tension:0.4,pointBackgroundColor:TEAL,fill:false}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:12,font:{size:10}}}},scales:{x:{grid:{color:GRID},ticks:{color:MUTED}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>'$'+v+'B'}},y2:{position:'right',grid:{display:false},ticks:{color:MUTED,callback:v=>v+'%'}}}}
+  });
+
+  // Performance Comparison
+  new Chart(document.getElementById('chartPerf').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['Real-Time Prescriptive','Inaction Costing','Counterfactual Sim','Labour Sync','Zero-Trust Edge','Agentic Learning'],
+      datasets:[
+        {label:'theretailbrain',data:[98,98,95,95,98,90],backgroundColor:TEAL2,borderRadius:5,barPercentage:0.35},
+        {label:'Existing Retail AI Avg',data:[15,5,10,8,2,5],backgroundColor:BLUE2,borderRadius:5,barPercentage:0.35}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:14,font:{size:10}}}},scales:{x:{grid:{color:GRID},ticks:{color:MUTED,font:{size:9}}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>v+' pts'}}}}
+  });
+}
+</script>
+</body>
+</html>
